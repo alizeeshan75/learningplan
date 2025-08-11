@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Learning Roadmap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .goals-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .goal-section {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .goal-section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .goal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .goal-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        
+        .dhl-icon {
+            background: linear-gradient(135deg, #ffeb3b, #ff9800);
+        }
+        
+        .personal-icon {
+            background: linear-gradient(135deg, #4caf50, #2196f3);
+        }
+        
+        .goal-title {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+        
+        .timeline {
+            margin-bottom: 30px;
+        }
+        
+        .phase {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 0 10px 10px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .phase:hover {
+            background: rgba(102, 126, 234, 0.15);
+        }
+        
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        
+        .phase-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .phase-duration {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        .expand-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        
+        .expand-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-1px);
+        }
+        
+        .expand-btn.expanded {
+            background: #e53e3e;
+        }
+        
+        .topics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .topic {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .topic-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .subtopics {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .use-cases {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+        
+        .use-case-title {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .resources-section {
+            display: none;
+            margin-top: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            border: 2px solid #667eea;
+        }
+        
+        .resources-section.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .resources-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        
+        .resource-item {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s ease;
+        }
+        
+        .resource-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .resource-category {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+        
+        .resource-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .resource-description {
+            font-size: 0.9em;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .resource-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .goals-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .topics {
+                grid-template-columns: 1fr;
+            }
+            
+            .phase-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Technical Mastery Roadmap</h1>
+            <p>From PM to Tech Expert - Analytics, APIs & AI</p>
+        </div>
+        
+        <div class="goals-container">
+            <!-- DHL GOALS -->
+            <div class="goal-section">
+                <div class="goal-header">
+                    <div class="goal-icon dhl-icon">🏢</div>
+                    <div class="goal-title">DHL Excellence</div>
+                </div>
+                
+                <div class="timeline">
+                    <div class="phase">
+                        <div class="phase-header" onclick="toggleResources('dhl-phase1')">
+                            <div class="phase-title">Phase 1: Data Foundation</div>
+                            <div style="display: flex; align-items: center;">
+                                <div class="phase-duration">3-4 weeks</div>
+                                <button class="expand-btn" id="btn-dhl-phase1">Show Resources</button>
+                            </div>
+                        </div>
+                        
+                        <div class="topics">
+                            <div class="topic">
+                                <div class="topic-title">SQL Mastery</div>
+                                <div class="subtopics">Joins, Aggregations, Window Functions, CTEs, Performance Optimization</div>
+                                <div class="use-cases">
+                                    <div class="use-case-title">DHL Impact:</div>
+                                    • Extract HRS employee data for quarterly reports<br>
+                                    • Analyze IRM risk patterns across regions<br>
+                                    • CRE occupancy analytics & cost optimization
+                                </div>
+                            </div>
+                            
+                            <div class="topic">
+                                <div class="topic-title">Python Data I/O</div>
+                                <div class="subtopics">Pandas, NumPy, Data Cleaning, File Processing, Database Connections</div>
+                                <div class="use-cases">
+                                    <div class="use-case-title">DHL Impact:</div>
+                                    • Automate data preprocessing for dashboards<br>
+                                    • Clean & merge data from multiple systems<br>
+                                    • Generate automated reports for stakeholders
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="resources-section" id="resources-dhl-phase1">
+                            <div class="resources-title">📚 Learning Resources - Data Foundation</div>
+                            <div class="resources-grid">
+                                <div class="resource-item">
+                                    <div class="resource-category">SQL Learning</div>
+                                    <div class="resource-name">SQLBolt</div>
+                                    <div class="resource-description">Free interactive SQL tutorial - perfect for beginners. Complete lessons 1-18 for solid foundation.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Course</div>
+                                    <div class="resource-name">DeepLearning.AI: Data I/O and Preprocessing</div>
+                                    <div class="resource-description">24-hour course covering Python + SQL integration. Perfect for your needs!</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Python Practice</div>
+                                    <div class="resource-name">Kaggle Learn - Pandas</div>
+                                    <div class="resource-description">Free micro-course on data manipulation with Pandas. Hands-on exercises included.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Practice Platform</div>
+                                    <div class="resource-name">HackerRank SQL</div>
+                                    <div class="resource-description">Solve real SQL problems. Start with "Basic Select" and progress through joins.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">YouTube Channel</div>
+                                    <div class="resource-name">Alex the Analyst</div>
+                                    <div class="resource-description">Practical data analyst tutorials. Check his SQL and Python playlists.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Your AI Mentor</div>
+                                    <div class="resource-name">Me (Claude)!</div>
+                                    <div class="resource-description">Ask me specific questions, get code reviewed, debug SQL queries, explain concepts.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="phase">
+                        <div class="phase-header" onclick="toggleResources('dhl-phase2')">
+                            <div class="phase-title">Phase 2: Integration Expert</div>
+                            <div style="display: flex; align-items: center;">
+                                <div class="phase-duration">4-5 weeks</div>
+                                <button class="expand-btn" id="btn-dhl-phase2">Show Resources</button>
+                            </div>
+                        </div>
+                        
+                        <div class="topics">
+                            <div class="topic">
+                                <div class="topic-title">REST API Mastery</div>
+                                <div class="subtopics">HTTP Methods, Authentication, Rate Limiting, Error Handling, Postman, API Documentation</div>
+                                <div class="use-cases">
+                                    <div class="use-case-title">DHL Impact:</div>
+                                    • Connect disparate systems for unified reporting<br>
+                                    • Build data pipelines between DHL services<br>
+                                    • Integrate third-party security compliance tools
+                                </div>
+                            </div>
+                            
+                            <div class="topic">
+                                <div class="topic-title">API Development</div>
+                                <div class="subtopics">Flask/FastAPI, JSON handling, Database connections, Testing</div>
+                                <div class="use-cases">
+                                    <div class="use-case-title">DHL Impact:</div>
+                                    • Create custom APIs for internal tools<br>
+                                    • Build middleware for system integrations<br>
+                                    • Develop compliance checking services
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="resources-section" id="resources-dhl-phase2">
+                            <div class="resources-title">🔗 Learning Resources - API Integration</div>
+                            <div class="resources-grid">
+                                <div class="resource-item">
+                                    <div class="resource-category">API Fundamentals</div>
+                                    <div class="resource-name">Postman Academy</div>
+                                    <div class="resource-description">Free comprehensive API training. Start with "API Fundamentals" course.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Hands-on Practice</div>
+                                    <div class="resource-name">JSONPlaceholder</div>
+                                    <div class="resource-description">Free fake API for testing. Practice GET, POST, PUT, DELETE requests.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Python API Development</div>
+                                    <div class="resource-name">FastAPI Tutorial</div>
+                                    <div class="resource-description">Official FastAPI docs with interactive examples. Perfect for modern API development.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Video Course</div>
+                                    <div class="resource-name">Python API Development - freeCodeCamp</div>
+                                    <div class="resource-description">Free 19-hour comprehensive course on YouTube covering FastAPI + databases.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Authentication</div>
+                                    <div class="resource-name">Auth0 Learn</div>
+                                    <div class="resource-description">Free resources on API authentication, JWT tokens, OAuth 2.0.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Real Projects</div>
+                                    <div class="resource-name">Public APIs Collection</div>
+                                    <div class="resource-description">100+ free APIs to practice with. Weather, news, finance data for real projects.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="phase">
+                        <div class="phase-header" onclick="toggleResources('dhl-phase3')">
+                            <div class="phase-title">Phase 3: Automation Leader</div>
+                            <div style="display: flex; align-items: center;">
+                                <div class="phase-duration">3-4 weeks</div>
+                                <button class="expand-btn" id="btn-dhl-phase3">Show Resources</button>
+                            </div>
+                        </div>
+                        
+                        <div class="topics">
+                            <div class="topic">
+                                <div class="topic-title">PM Automation</div>
+                                <div class="subtopics">Process Automation, Workflow Tools, Scheduling, Email Automation</div>
+                                <div class="use-cases">
+                                    <div class="use-case-title">DHL Impact:</div>
+                                    • Auto-generate project status reports<br>
+                                    • Automate risk assessment workflows<br>
+                                    • Create intelligent project health dashboards
+                                </div>
+                            </div>
+                            
+                            <div class="topic">
+                                <div class="topic-title">Advanced Analytics</div>
+                                <div class="subtopics">Statistical Analysis, Predictive Modeling, Business Intelligence</div>
+                                <div class="use-cases">
+                                    <div class="use-case-title">DHL Impact:</div>
+                                    • Predict project delivery risks<br>
+                                    • Optimize resource allocation<br>
+                                    • Create data-driven OKR tracking
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="resources-section" id="resources-dhl-phase3">
+                            <div class="resources-title">🤖 Learning Resources - Automation</div>
+                            <div class="resources-grid">
+                                <div class="resource-item">
+                                    <div class="resource-category">Process Automation</div>
+                                    <div class="resource-name">Python Automation Cookbook</div>
+                                    <div class="resource-description">Free online book covering file processing, email automation, web scraping.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Statistics</div>
+                                    <div class="resource-name">DeepLearning.AI: Applied Statistics</div>
+                                    <div class="resource-description">34-hour course you mentioned. Perfect for predictive analytics at DHL.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Scheduling</div>
+                                    <div class="resource-name">APScheduler Documentation</div>
+                                    <div class="resource-description">Python library for job scheduling. Perfect for automated reports.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Excel Automation</div>
+                                    <div class="resource-name">openpyxl Tutorial</div>
+                                    <div class="resource-description">Automate Excel report generation with Python. Essential for DHL reporting.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Email Automation</div>
+                                    <div class="resource-name">Python smtplib Guide</div>
+                                    <div class="resource-description">Send automated project updates, alerts, and reports via email.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Dashboard Creation</div>
+                                    <div class="resource-name">Streamlit Documentation</div>
+                                    <div class="resource-description">Build interactive dashboards quickly. Perfect for project health monitoring.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PERSONAL GOALS -->
+            <div class="goal-section">
+                <div class="goal-header">
+                    <div class="goal-icon personal-icon">⭐</div>
+                    <div class="goal-title">Personal Mastery</div>
+                </div>
+                
+                <div class="timeline">
+                    <div class="phase">
+                        <div class="phase-header" onclick="toggleResources('personal-phase1')">
+                            <div class="phase-title">Phase 1: Full-Stack Foundation</div>
+                            <div style="display: flex; align-items: center;">
+                                <div class="phase-duration">6-8 weeks</div>
+                                <button class="expand-btn" id="btn-personal-phase1">Show Resources</button>
+                            </div>
+                        </div>
+                        
+                        <div class="topics">
+                            <div class="topic">
+                                <div class="topic-title">Frontend Development</div>
+                                <div class="subtopics">React, JavaScript ES6+, HTML5, CSS3, State Management, Component Architecture</div>
+                                <div class="use-cases">
+                                    <div class="use-case-title">Personal Impact:</div>
+                                    • Build interactive web applications<br>
+                                    • Create portfolio projects<br>
+                                    • Develop user-friendly interfaces for AI tools
+                                </div>
+                            </div>
+                            
+                            <div class="topic">
+                                <div class="topic-title">Backend Systems</div>
+                                <div class="subtopics">Node.js/Python, Databases, Server Architecture, Cloud Deployment</div>
+                                <div class="use-cases">
+                                    <div class="use-case-title">Personal Impact:</div>
+                                    • Build scalable web services<br>
+                                    • Create robust data storage solutions<br>
+                                    • Deploy applications to production
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="resources-section" id="resources-personal-phase1">
+                            <div class="resources-title">💻 Learning Resources - Full-Stack Development</div>
+                            <div class="resources-grid">
+                                <div class="resource-item">
+                                    <div class="resource-category">React Fundamentals</div>
+                                    <div class="resource-name">React Official Tutorial</div>
+                                    <div class="resource-description">Start here. Interactive tic-tac-toe game teaches core concepts.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Complete Course</div>
+                                    <div class="resource-name">freeCodeCamp React Course</div>
+                                    <div class="resource-description">Free 12-hour comprehensive React course on YouTube.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">JavaScript Modern Features</div>
+                                    <div class="resource-name">javascript.info</div>
+                                    <div class="resource-description">Comprehensive modern JavaScript tutorial. Focus on ES6+ features.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Backend with Node.js</div>
+                                    <div class="resource-name">Node.js Official Guides</div>
+                                    <div class="resource-description">Learn server-side JavaScript, perfect complement to React skills.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Database Design</div>
+                                    <div class="resource-name">MongoDB University</div>
+                                    <div class="resource-description">Free courses on NoSQL databases, perfect for modern web apps.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Project Ideas</div>
+                                    <div class="resource-name">Frontend Mentor</div>
+                                    <div class="resource-description">Real-world projects with designs. Build your portfolio while learning.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="phase">
+                        <div class="phase-header" onclick="toggleResources('personal-phase2')">
+                            <div class="phase-title">Phase 2: AI Agent Development</div>
+                            <div style="display: flex; align-items: center;">
+                                <div class="phase-duration">8-10 weeks</div>
+                                <button class="expand-btn" id="btn-personal-phase2">Show Resources</button>
+                            </div>
+                        </div>
+                        
+                        <div class="topics">
+                            <div class="topic">
+                                <div class="topic-title">LLM Integration</div>
+                                <div class="subtopics">OpenAI API, Prompt Engineering, Context Management, RAG Systems</div>
+                                <div class="use-cases">
+                                    <div class="use-case-title">Personal Impact:</div>
+                                    • Build intelligent chatbots<br>
+                                    • Create document analysis tools<br>
+                                    • Develop AI-powered content generators
+                                </div>
+                            </div>
+                            
+                            <div class="topic">
+                                <div class="topic-title">Agentic AI Systems</div>
+                                <div class="subtopics">Tool Integration, Decision Making, Multi-agent Orchestration, Function Calling</div>
+                                <div class="use-cases">
+                                    <div class="use-case-title">Personal Impact:</div>
+                                    • Create autonomous task executors<br>
+                                    • Build AI assistants that take actions<br>
+                                    • Develop complex problem-solving systems
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="resources-section" id="resources-personal-phase2">
+                            <div class="resources-title">🧠 Learning Resources - AI Agent Development</div>
+                            <div class="resources-grid">
+                                <div class="resource-item">
+                                    <div class="resource-category">OpenAI API</div>
+                                    <div class="resource-name">OpenAI Cookbook</div>
+                                    <div class="resource-description">Official examples and best practices. Start with basic completions, move to function calling.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Prompt Engineering</div>
+                                    <div class="resource-name">DeepLearning.AI: ChatGPT Prompt Engineering</div>
+                                    <div class="resource-description">Free course by Andrew Ng. Essential skills for AI development.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">AI Agents Framework</div>
+                                    <div class="resource-name">LangChain Documentation</div>
+                                    <div class="resource-description">Most popular framework for building AI applications. Extensive examples.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Vector Databases</div>
+                                    <div class="resource-name">Pinecone Academy</div>
+                                    <div class="resource-description">Learn about vector embeddings and similarity search for RAG systems.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">AI Agent Patterns</div>
+                                    <div class="resource-name">LangGraph Tutorial</div>
+                                    <div class="resource-description">Build stateful, multi-actor applications with LLMs. Advanced agent workflows.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Practical Projects</div>
+                                    <div class="resource-name">AI Agent Examples Repository</div>
+                                    <div class="resource-description">GitHub repos with working AI agents. Study and modify existing solutions.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="phase">
+                        <div class="phase-header" onclick="toggleResources('personal-phase3')">
+                            <div class="phase-title">Phase 3: Advanced AI Applications</div>
+                            <div style="display: flex; align-items: center;">
+                                <div class="phase-duration">6-8 weeks</div>
+                                <button class="expand-btn" id="btn-personal-phase3">Show Resources</button>
+                            </div>
+                        </div>
+                        
+                        <div class="topics">
+                            <div class="topic">
+                                <div class="topic-title">Production Systems</div>
+                                <div class="subtopics">Docker, CI/CD, Monitoring, Scaling, Security, Performance</div>
+                                <div class="use-cases">
+                                    <div class="use-case-title">Personal Impact:</div>
+                                    • Launch professional applications<br>
+                                    • Build marketable SaaS products<br>
+                                    • Create reliable, scalable solutions
+                                </div>
+                            </div>
+                            
+                            <div class="topic">
+                                <div class="topic-title">AI Product Development</div>
+                                <div class="subtopics">Model Fine-tuning, Custom Training, AI Workflows, Performance Optimization</div>
+                                <div class="use-cases">
+                                    <div class="use-case-title">Personal Impact:</div>
+                                    • Build cutting-edge AI applications<br>
+                                    • Create specialized AI solutions<br>
+                                    • Develop monetizable AI products
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="resources-section" id="resources-personal-phase3">
+                            <div class="resources-title">🚀 Learning Resources - Production AI Systems</div>
+                            <div class="resources-grid">
+                                <div class="resource-item">
+                                    <div class="resource-category">Containerization</div>
+                                    <div class="resource-name">Docker Official Tutorial</div>
+                                    <div class="resource-description">Learn to containerize your AI applications for consistent deployment.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Cloud Deployment</div>
+                                    <div class="resource-name">AWS Free Tier + Tutorials</div>
+                                    <div class="resource-description">Deploy AI apps on cloud. Start with EC2, then explore Lambda for serverless.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">CI/CD Pipeline</div>
+                                    <div class="resource-name">GitHub Actions Tutorial</div>
+                                    <div class="resource-description">Automate testing and deployment of your AI applications.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Model Training</div>
+                                    <div class="resource-name">Hugging Face Course</div>
+                                    <div class="resource-description">Free course on transformer models, fine-tuning, and custom training.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">AI Monitoring</div>
+                                    <div class="resource-name">LangSmith (LangChain)</div>
+                                    <div class="resource-description">Monitor, debug, and improve your AI applications in production.</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-category">Business Strategy</div>
+                                    <div class="resource-name">AI Product Management</div>
+                                    <div class="resource-description">Your PM background + AI skills = powerful combination. Learn to build marketable AI products.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleResources(phaseId) {
+            const resourcesSection = document.getElementById(`resources-${phaseId}`);
+            const button = document.getElementById(`btn-${phaseId}`);
+            
+            if (resourcesSection.classList.contains('show')) {
+                resourcesSection.classList.remove('show');
+                button.textContent = 'Show Resources';
+                button.classList.remove('expanded');
+            } else {
+                // Hide all other open sections first
+                const allSections = document.querySelectorAll('.resources-section');
+                const allButtons = document.querySelectorAll('.expand-btn');
+                
+                allSections.forEach(section => section.classList.remove('show'));
+                allButtons.forEach(btn => {
+                    btn.textContent = 'Show Resources';
+                    btn.classList.remove('expanded');
+                });
+                
+                // Show the clicked section
+                resourcesSection.classList.add('show');
+                button.textContent = 'Hide Resources';
+                button.classList.add('expanded');
+            }
+        }
+        
+        // Add hover effects for better UX
+        document.addEventListener('DOMContentLoaded', function() {
+            const phases = document.querySelectorAll('.phase');
+            
+            phases.forEach(phase => {
+                phase.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(5px)';
+                });
+                
+                phase.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+            
+            // Add click animation to buttons
+            const buttons = document.querySelectorAll('.expand-btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+        });
+        
+        // Add progress tracking
+        function markPhaseComplete(phaseId) {
+            const phase = document.querySelector(`[onclick="toggleResources('${phaseId}')"]`).parentElement;
+            phase.style.borderLeft = '4px solid #4caf50';
+            phase.style.background = 'rgba(76, 175, 80, 0.1)';
+        }
+        
+        // Add learning path suggestions
+        function getNextRecommendation(currentPhase) {
+            const recommendations = {
+                'dhl-phase1': 'Great! Now you can handle data extraction. Ready for API integration?',
+                'dhl-phase2': 'You\'re becoming the integration expert! Time for advanced automation.',
+                'dhl-phase3': 'DHL skills complete! Consider starting personal full-stack development.',
+                'personal-phase1': 'Full-stack foundation ready! Now let\'s build some AI agents.',
+                'personal-phase2': 'AI agent skills acquired! Time for production-ready applications.',
+                'personal-phase3': 'You\'re now a complete AI product developer! Ready to build the next big thing.'
+            };
+            
+            return recommendations[currentPhase] || 'Keep up the great work!';
+        }
+    </script>
+</body>
+</html>item">
+                                    <div class="resource-
